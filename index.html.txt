@@ -1,164 +1,73 @@
-/* text formatting start */
-h1 {
-  font-family: Rubik;
-  font-style: normal;
-  font-weight: bold;
-  font-size: 64px;
-  line-height: 76px;
 
-  color: #000000;
+.nopadding{
+  padding:0px;
 }
 
-p {
-  font-family: Karla;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 24px;
-  line-height: 28px;
-
-  color: #000000;
+.desktopwebsite{
+  width:100%;
+  max-width: 1116px;
+  max-height: 620px;
+  height:38vw;
+  width:66vw;
+  border-radius: 8px;
+  border: 4px solid #616161;
+  overflow:scroll;
 }
 
-li {
-  font-family: Karla;
-  font-style: normal;
-  font-weight: normal;
+.scroll-down {
+  opacity: 1;
+  -webkit-transition: all .5s ease-in 3s;
+  transition: all .5s ease-in 3s;
 }
 
-th {
-  font-family: Rubik;
-  font-style: normal;
-  font-weight: bold;
-}
-
-.bold {
-  font-weight: bold;
-  color: #651FFF;
-}
-
-.intro{
-  font-family: Karla;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 32px;
-  line-height: 48px;
-  color: #000000;
-}
-
-.projtitle{
-  font-family: Rubik;
-  font-style: normal;
-  font-weight: bold;
-  font-size: 96px;
-  line-height: 114px
-}
-.projsub{
-  font-family: Karla;
-  font-style: normal;
-  font-weight: bold;
-  font-size: 24px;
-  line-height: 28px;
-}
-.projtext{
-  font-family: Karla;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 36px;
-  line-height: 42px;
-}
-
-.link {
-  text-decoration: none;
-  background-image: linear-gradient(#651FFF, #651FFF);
-  color: #651FFF;
-  background-repeat: no-repeat;
-  background-position: 0% 100%;
-  background-size: 100% 2px;
-  transition: background-size .6s, background-position .25s ease-in .25s;
-}
-
-.link:hover {
-  text-decoration: none;
-  color: white;
-  background-size: 100% 100%;
-  background-position: 0% 0%;
-  transition: color 0.6s, background-position .25s, background-size .25s ease-in .25s;
-}
-
-.projectdesc{
-  font-family: Rubik;
-  font-style: normal;
-  font-weight: bold;
-  font-size: 36px;
-  line-height: 43px;
-}
-
-.projectdescsmall{
-  font-family: Rubik;
-  font-style: normal;
-  font-weight: bold;
-  font-size: 24px;
-  line-height: 28px;
-}
-
-.projectlargequote{
-  font-family: Rubik;
-  font-style: normal;
-  font-weight: bold;
-  font-size: 64px;
-  line-height: 76px;
-}
-
-.purple{
-  color: #651FFF;
-}
-
-.maxlen{
-  width:65%;
-}
-
-/* text formatting end */
-
-.navbar-nav > li{
-  padding-left:15px;
-  padding-right:15px;
-}
-
-.custom-toggler.navbar-toggler {
-  border-color:  #651FFF;
-}
-
-.custom-toggler .navbar-toggler-icon {
-  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(101,31,255,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 8h24M4 16h24M4 24h24'/%3E%3C/svg%3E");
-}
-
-.introcont{
-  height:100vh;
-  width:100vw;
-}
-.smaller{
-
-}
-
-.center {
-  margin: 0;
+.scroll-down {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  -ms-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
+  left:50%;
+  margin-left: -20px;
+  display: block;
+  width: 40px;
+  height: 40px;
+  border: 3px solid #B3B5B9;
+  background-size: 14px auto;
+  border-radius: 5%;
+  z-index: 2;
+  -webkit-animation: bounce 2s infinite 2s;
+  animation: bounce 2s infinite 2s;
+  -webkit-transition: all .2s ease-in;
+  transition: all .2s ease-in;
 }
 
-.centerbot {
-  margin: 0;
-  position: absolute;
-  bottom: 10vh;
-  left: 50%;
+.scroll-down:before {
+    position: absolute;
+    top: calc(50% - 9px);
+    left: calc(50% - 7px);
+    transform: rotate(-45deg);
+    display: block;
+    width: 14px;
+    height: 14px;
+    content: "";
+    border: 4px solid #B3B5B9;
+    border-width: 0px 0 3px 3px;
 }
 
-.introcontainer{
-  width: 1000px;
-  height: 293.53px;
-  border: 3px solid red;
+@keyframes bounce {
+  0%,
+  100%,
+  20%,
+  50%,
+  80% {
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+  }
+  40% {
+    -webkit-transform: translateY(-10px);
+    -ms-transform: translateY(-10px);
+    transform: translateY(-10px);
+  }
+  60% {
+    -webkit-transform: translateY(-5px);
+    -ms-transform: translateY(-5px);
+    transform: translateY(-5px);
+  }
 }
-
