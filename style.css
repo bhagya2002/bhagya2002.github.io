@@ -33,7 +33,7 @@ h1 {
   
   .bold {
     font-weight: bold;
-    color: #1fb8ff;
+    color: #FF373D;
   }
   
   .intro{
@@ -123,7 +123,15 @@ h1 {
     padding-left:15px;
     padding-right:15px;
   }
-  
+
+  .option-selected {
+    border-bottom: 2px solid #1fb8ff;
+  }
+  .option:hover {
+    color: #1fb8ff;
+    /* border-bottom: 2px solid #1fb8ff; */
+  }
+
   .custom-toggler.navbar-toggler {
     border-color:  #1fb8ff;
   }
@@ -231,4 +239,252 @@ h1 {
     -ms-transform: translateY(-5px);
     transform: translateY(-5px);
   }
+}
+
+/* //mobile changes */
+@media (min-width: 0px) and (max-width: 768px) {
+  .intro{
+   font-family: Karla;
+   font-style: normal;
+   font-weight: normal;
+   font-size: 24px;
+   line-height: 28px;
+   /* text-align: right; */
+   color: #000000;
+ }
+
+ .header-logo {
+   width: 0px;
+   height: 0px;
+ }
+
+ p {
+   font-family: Karla;
+   font-style: normal;
+   font-weight: normal;
+   font-size: 18px;
+   line-height: 24px;
+
+   color: #000000;
+ }
+
+ h1 {
+   font-family: Rubik;
+   font-style: normal;
+   font-weight: bold;
+   font-size: 36px;
+   line-height: 43px;
+
+   color: #000000;
+ }
+
+ .mainpill{
+   background-color: white;
+   border: none;
+   color: #651FFF;
+   padding: 4px 10px;
+   text-align: center;
+   display: inline-block;
+   margin: 4px 3px;
+   border-radius: 8px;
+   font-family: Karla;
+   font-style: normal;
+   font-weight: bold;
+   font-size: 14px;
+   line-height: 16px;
+ }
+
+ .secondarypill{
+   background-color: white;
+   border: none;
+   color: black;
+   padding: 4px 10px;
+   text-align: center;
+   display: inline-block;
+   margin: 4px 3px;
+   border-radius: 8px;
+   font-family: Karla;
+   font-style: normal;
+   font-weight: bold;
+   font-size: 14px;
+   line-height: 16px;
+
+ }
+
+ .titlefont{
+   font-family: Karla;
+   font-style: normal;
+   font-weight: normal;
+   font-size: 18px;
+ }
+
+ .titlefonts{
+   font-family: Karla;
+   font-style: normal;
+   font-weight: normal;
+   font-size: 14px;
+ }
+
+ .projtitle{
+   font-family: Rubik;
+   font-style: normal;
+   font-weight: bold;
+   font-size: 48px;
+   line-height: 57px
+ }
+ .projsub{
+   font-family: Karla;
+   font-style: normal;
+   font-weight: bold;
+   font-size: 18px;
+   line-height: 21px;
+ }
+ .projtext{
+   font-family: Karla;
+   font-style: normal;
+   font-weight: normal;
+   font-size: 24px;
+   line-height: 28px;
+ }
+
+ .projectdesc{
+   font-family: Rubik;
+   font-style: normal;
+   font-weight: bold;
+   font-size: 24px;
+   line-height: 28px;
+ }
+
+ .projectdescsmall{
+   font-family: Rubik;
+   font-style: normal;
+   font-weight: bold;
+   font-size: 18px;
+   line-height: 21px;
+ }
+
+ .projectlargequote{
+   font-family: Rubik;
+   font-style: normal;
+   font-weight: bold;
+   font-size: 36px;
+   line-height: 43px;
+ }
+
+ .maxlen{
+   width:100%;
+ }
+
+ .projectmargL{
+   margin: 0px;
+   padding:0px;
+ }
+
+ .projectmargR{
+   margin: 0px;
+   padding: 0px;
+ }
+
+ .mobile{
+   width:100%;
+   height:auto;
+ }
+
+ .notmobile{
+   width:0px;
+   height:0px;
+ }
+
+ .mobilespacer{
+   margin-top: 48px;
+   margin-bottom: 48px;
+ }
+
+ .mobilespacertop{
+   margin-top: 20px;
+   margin-bottom: 36px;
+ }
+
+ .gone{
+   height:0px;
+ }
+
+ .mobilediv{
+   height: 24px;
+ }
+
+ .center {
+   margin: 0;
+   position: relative;
+   top: 50%;
+   left: 50%;
+   -ms-transform: translate(-50%, -90%);
+   transform: translate(-50%, -90%);
+ }
+
+ .centerbot {
+   visibility: hidden;
+ }
+
+ .pad{
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+
+ .padfirst{
+   margin-left: 0px;
+   margin-right: 10px;
+ }
+
+ .padlast{
+   margin-left: 10px;
+   margin-right: 0px;
+ }
+
+ .largecardmarg{
+   margin: 4vw;
+ }
+
+ .smallcardmarg{
+   margin: 4vw;
+ }
+
+ .cardmaxheight{
+   max-height: none;
+ }
+
+ .spacersm{
+   height:24px;
+ }
+
+ .spacerlarge{
+   height:24px;
+ }
+
+ .menuheight{
+   min-height: 0vh;
+ }
+
+ .steghide{
+   background-color: #222C31;
+ }
+
+ .planty{
+   background-color: #FFFFFF;
+ }
+
+ .largecard{
+   min-height: 0vh;
+ }
+
+ .desktopwebsite{
+   width:100%;
+   max-width: 1116px;
+   height:200vw;
+   width:80vw;
+   border-radius: 8px;
+   border: 4px solid #616161;
+   overflow:scroll;
+ }
+
 }
