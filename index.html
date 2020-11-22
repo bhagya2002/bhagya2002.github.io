@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+
+      <!-- global favicon asset -->
+    <!-- <link rel="shortcut icon" href="Assets/favicon.ico" sizes="256x256"> -->
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+
+    <!-- CSS File -->
+    <link href="style.css" rel="stylesheet">
+
+    <!-- google fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+    <title>Bhagya Patel</title>
+
+    <meta property="og:title" content="Bhagya Patel's Personal Website" />
+    <meta property="og:description" content="Welcome to my Portfolio :)" />
+    <!-- <meta property="og:image" content="Social_preview.png" /> -->
+
+  </head>
+
+  <!-- intro container -->
+  <div class="container-fluid" style="height: 100vh;">
+
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light justify-content-end">
+    <button class="navbar-toggler mt-4 mr-4 custom-toggler" type="button" data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon custom-toggler" style="color:#651FFF;"></span>
+    </button>
+    <div class="collapse  mt-3 navbar-collapse" id="navbarTogglerDemo02">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active ml-auto">
+          <a class="nav-link" href="#"><p><span class="bold">Work</span></p></a>
+        </li>
+        <li class="nav-item ml-auto">
+          <a class="nav-link" href="#"><p>About</p></a>
+        </li>
+        <li class="nav-item ml-auto">
+          <a class="nav-link" href="Bhagya's Resume.pdf" target="_blank"><p>Resume</p></a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+    <div class="center">
+      <p class="intro mx-4 mx-md-0" style="background-color:white;">
+        Hello, I’m <span class="bold">Bhagya Patel</span> a Engineering Student
+        <br> at the University of Alberta who has a passion
+        <br>for up and coming technologies.
+        <br>
+      <br>
+      <!-- <span class="ani"></span> -->
+      <span class="txt-rotate" data-period="2000" data-rotate='["i_know = \"Python\"", "var iKnow = \"JavaScript\";", "I also know HTML5 and CSS3 as you can see :)"  ]'></span>
+    </p>
+    </div>
+
+    <section class="centerbot mx-4 mx-md-0">
+      <div class="scroll-down"></div>
+    </section>
+
+  </div>
+
+      <!-- Animation JavaScript -->
+      <script>
+        var TxtRotate = function(el, toRotate, period) {
+          this.toRotate = toRotate;
+          this.el = el;
+          this.loopNum = 0;
+          this.period = parseInt(period, 11) || 2200;
+          this.txt = '';
+          this.tick();
+          this.isDeleting = false;
+        };
+  
+        TxtRotate.prototype.tick = function() {
+          var i = this.loopNum % this.toRotate.length;
+          var fullTxt = this.toRotate[i];
+  
+          if (this.isDeleting) {
+            this.txt = fullTxt.substring(0, this.txt.length - 1);
+          } else {
+            this.txt = fullTxt.substring(0, this.txt.length + 1);
+          }
+  
+          this.el.innerHTML = '<span class="wrap">'+this.txt+'</span>';
+  
+          var that = this;
+          var delta = 40;
+  
+          if (this.isDeleting) { delta /= 2; }
+  
+          if (!this.isDeleting && this.txt === fullTxt) {
+            delta = this.period;
+            this.isDeleting = true;
+          } else if (this.isDeleting && this.txt === '') {
+            this.isDeleting = false;
+            this.loopNum++;
+            delta = 1;
+          }
+  
+          setTimeout(function() {
+            that.tick();
+          }, delta);
+        };
+  
+        window.onload = function() {
+          var elements = document.getElementsByClassName('txt-rotate');
+          for (var i=0; i<elements.length; i++) {
+            var toRotate = elements[i].getAttribute('data-rotate');
+            var period = elements[i].getAttribute('data-period');
+            if (toRotate) {
+              new TxtRotate(elements[i], JSON.parse(toRotate), period);
+            }
+          }
+          // INJECT CSS
+          var css = document.createElement("style");
+          css.type = "text/css";
+          css.innerHTML = ".txt-rotate > .wrap { border-right: 3px solid #651FFF }";
+          document.body.appendChild(css);
+        };
+      </script>
+      <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+      <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+      <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+      <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
+    </body>
+  </html>
