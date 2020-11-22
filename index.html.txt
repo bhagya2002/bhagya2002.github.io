@@ -1,36 +1,42 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-171496236-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'UA-171496236-1');
-</script>
+  <!-- intro container -->
+  <div class="container-fluid" style="height: 100vh;">
 
-    <link rel="shortcut icon" href="Assets/favicon.ico" sizes="256x256">
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light justify-content-end">
+    <button class="navbar-toggler mt-4 mr-4 custom-toggler" type="button" data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon custom-toggler" style="color:#651FFF;"></span>
+    </button>
+    <div class="collapse  mt-3 navbar-collapse" id="navbarTogglerDemo02">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active ml-auto">
+          <a class="nav-link" href="#"><p><span class="bold">Work</span></p></a>
+        </li>
+        <li class="nav-item ml-auto">
+          <a class="nav-link" href="about.html"><p>About</p></a>
+        </li>
+        <li class="nav-item ml-auto">
+          <a class="nav-link" href="Johnson_su_resume.pdf" target="_blank"><p>Resume</p></a>
+        </li>
+      </ul>
+    </div>
+  </nav>
 
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+    <div class="center">
+      <p class="intro mx-4 mx-md-0" style="background-color:white;">
+        Hello, I’m <span class="bold">Bhagya Patel</span> a developer studying
+        <br>Computer Science at the University of
+        <br>Toronto with a passion for emerging
+        <br>technologies and their applications.
+        <br>
+      <br>
+      <!-- <span class="ani"></span> -->
+      <span class="txt-rotate" data-period="2000" data-rotate='["char i_know[1024] = \"C\";", "i_know = \"Python\"", "String iKnow = \"Java\"", "var iKnow = \"JavaScript\";", "I know HTML5 and CSS3 as you can see :)"  ]'></span>
+    </p>
+    </div>
 
-    <!-- CSS File -->
-    <link href="style.css" rel="stylesheet">
+    <section class="centerbot mx-4 mx-md-0">
+      <div class="scroll-down"></div>
+    </section>
 
-    <!-- google fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-
-    <title>Bhagya Patel</title>
-
-    <meta property="og:title" content="Bhagya Patel's Personal Website" />
-    <meta property="og:description" content="Check out my projects :)" />
-    <meta property="og:image" content="Social_preview.png" />
-
-  </head>
+  </div>
