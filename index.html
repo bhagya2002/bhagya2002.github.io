@@ -4,7 +4,7 @@
 <head>
 
   <!-- global favicon asset -->
-  <!-- <link rel="shortcut icon" href="Assets/favicon.ico" sizes="256x256"> -->
+  <link rel="shortcut icon" href="./favicon.ico" sizes="256x256">
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <!-- <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> -->
@@ -17,6 +17,9 @@
   <!-- CSS File -->
   <link href="style.css" rel="stylesheet">
 
+  <!-- JavaScript File -->
+  <script src="./index.js"></script>
+
   <!-- google fonts -->
   <link
     href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700;1,900&display=swap"
@@ -24,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,700;1,400;1,700&display=swap"
     rel="stylesheet">
 
-  <title>Bhagya Patel</title>
+  <title>Bhagya Patel - Home</title>
 
   <meta property="og:title" content="Bhagya Patel's Personal Website" />
   <meta property="og:description" content="Welcome to my Portfolio :)" />
@@ -57,7 +60,7 @@
           </a>
         </li>
         <li class="nav-item ml-auto">
-          <a class="nav-link" href="#">
+          <a class="nav-link" href="./about.html">
             <p class="option">About</p>
           </a>
         </li>
@@ -83,75 +86,47 @@
     </p>
   </div>
 
+  <!-- scroll down -->
   <section class="centerbot mx-4 mx-md-0">
     <div class="scroll-down"></div>
   </section>
 
 </div>
 
-<!-- Animation JavaScript for text rotation -->
-<script>
-  var TxtRotate = function (el, toRotate, period) {
-    this.toRotate = toRotate;
-    this.el = el;
-    this.loopNum = 0;
-    this.period = parseInt(period, 11) || 2200;
-    this.txt = '';
-    this.tick();
-    this.isDeleting = false;
-  };
 
-  TxtRotate.prototype.tick = function () {
-    var i = this.loopNum % this.toRotate.length;
-    var fullTxt = this.toRotate[i];
+<div class="spacer"></div>
 
-    if (this.isDeleting) {
-      this.txt = fullTxt.substring(0, this.txt.length - 1);
-    } else {
-      this.txt = fullTxt.substring(0, this.txt.length + 1);
-    }
+<div class="row justify-content-end mb-5">
+  <div class="col-md-12 ">
+    <ul class="nav justify-content-center">
+      <li class="nav-item">
+        <a class="nav-link active" href="https://www.linkedin.com/in/bhagyap" target="_blank">
+          <p class="option">LinkedIn</p>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="https://github.com/bhagya2002" target="_blank">
+          <p class="option">GitHub</p>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="./Bhagya's Resume.pdf" target="_blank">
+          <p class="option">Resume</p>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
 
-    this.el.innerHTML = '<span class="wrap">' + this.txt + '</span>';
+<!-- Made by who -->
+<div class="text-center made-by">
+  <p class="intro mx-4 mx-md-0">
+    Made By Bhagya Patel with <span class="text-danger">&#10084</span>
+    </p>
+  </div>
 
-    var that = this;
-    var delta = 40;
 
-    if (this.isDeleting) {
-      delta /= 2;
-    }
-
-    if (!this.isDeleting && this.txt === fullTxt) {
-      delta = this.period;
-      this.isDeleting = true;
-    } else if (this.isDeleting && this.txt === '') {
-      this.isDeleting = false;
-      this.loopNum++;
-      delta = 1;
-    }
-
-    setTimeout(function () {
-      that.tick();
-    }, delta);
-  };
-
-  window.onload = function () {
-    var elements = document.getElementsByClassName('txt-rotate');
-    for (var i = 0; i < elements.length; i++) {
-      var toRotate = elements[i].getAttribute('data-rotate');
-      var period = elements[i].getAttribute('data-period');
-      if (toRotate) {
-        new TxtRotate(elements[i], JSON.parse(toRotate), period);
-      }
-    }
-    // INJECT CSS
-    var css = document.createElement("style");
-    css.type = "text/css";
-    css.innerHTML = ".txt-rotate > .wrap { border-right: 3px solid #89CFF0 }";
-    document.body.appendChild(css);
-  };
-</script>
-
-<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS, then index.js -->
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
   integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
