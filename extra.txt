@@ -1,15 +1,108 @@
- <!-- pictures -->
-    <!-- Instagram pics -->
-    <div class="container-md">
-        <div class="row spacersmall justify-content-center mx-4 mx-md-0">
-            <h1>A lil bit of me</h1>
+
+<a href="https://ventureforcanada.ca/" target="_blank"><span class="bold link nodec">Venture For Canada</span></a>
+
+
+    <a href="Projects/VibeCheck/vibecheck.html" class="hovercard cardmaxheight" style="text-decoration: none;">
+      <div class="card mb-3 bgclr marg" style="max-width: 1116px; border: none;">
+        <div class="row no-gutters hovercard">
+          <div class="col-md-8 align-self-center">
+            <div class="card-body align-items-start largecardmarg">
+              <p class="card-text">03 //</p>
+              <h1 class="card-title">Vibe Check</h1>
+              <p class="card-text">Find the mood of your Spotify playlist and filter out songs that don’t match the mood</p>
+              <div class="spacerlarge"></div>
+                <div class="mainpill first">JavaScript</div>
+                <div class="mainpill">HTML5</div>
+                <div class="mainpill last">CSS3</div>
+                <div></div>
+                <div class="secondarypill first">Brain.js</div>
+                <div class="secondarypill">Node.js</div>
+                <div class="secondarypill">Spotify API</div>
+                <div class="secondarypill last">Heroku</div>
+            </div>
+          </div>
+          <div class="col align-self-center my-col-trans vibecheck">
+            <img src="Projects/VibeCheck/vibecheck.png" class="img-fluid mx-auto d-block notmobile"  alt="vibecheck Image">
+            <img src="Projects/VibeCheck/largevibecheckmobile.png" class="img-fluid mx-auto d-block mobile"  alt="vibecheck Image">
+          </div>
         </div>
-        <div class="row align-items-center mx-1 mx-md-0">
-            <!-- SnapWidget -->
-            <script src="https://snapwidget.com/js/snapwidget.js"></script>
-            <iframe src="https://snapwidget.com/embed/892912" class="snapwidget-widget" allowtransparency="true"
-                frameborder="0" scrolling="no" style="border:none; overflow:hidden;  width:100%; "></iframe>
+      </div>
+    </a>
+
+    <a href="Projects/Planty/planty.html" class="hovercard cardmaxheight" style="text-decoration: none;">
+      <div class="card mb-3 bgclr marg my-row" style="max-width: 1116px; border: none;">
+        <div class="row no-gutters hovercard">
+          <div class="col-md-8 align-self-center">
+            <div class="card-body align-items-start largecardmarg">
+              <p class="card-text">04 //</p>
+              <h1 class="card-title">Planty</h1>
+              <p class="card-text">Google Chrome extension that suggest ingredient substitutes with lower carbon footprints for online recipes</p>
+              <div class="spacerlarge"></div>
+                <div class="mainpill first">JavaScript</div>
+                <div class="mainpill">HTML5</div>
+                <div class="mainpill last">CSS3</div>
+                <div></div>
+                <div class="secondarypill first">Firebase</div>
+                <div class="secondarypill">Browserify</div>
+            </div>
+          </div>
+          <div class="col align-self-center my-col-trans planty">
+            <img src="Projects/Planty/planty.png" class="img-fluid mx-auto d-block notmobile"  alt="Planty Image">
+            <img src="Projects/Planty/largeplantymobile.png" class="img-fluid mx-auto d-block mobile"  alt="Planty Image">
+          </div>
         </div>
-        <div class="spacer"></div>
+      </div>
+    </a>
+  </div>
+
+  <!-- small cards -->
+  <div class="row">
+    <div class="col-sm-6 d-flex justify-content-start">
+      <a href="Projects/Farmily/farmily.html" style="text-decoration: none;">
+        <div class="card sm-3 bgclr marg" style="max-width: 530px; border: none;">
+          <div class="row no-gutters hovercard align-self-center">
+              <div class="card-body align-items-center smallcardmarg">
+                <p class="card-text psm">05 //</p>
+                <h1 class="card-title h1sm">Farmily</h1>
+                <p class="card-text psm">Connect farmers to local consumers to reduce food waste due to COVID-19</p>
+                <div class="spacersm"></div>
+                  <div class="mainpillsm first">JavaScript</div>
+                  <div class="mainpillsm">HTML5</div>
+                  <div class="mainpillsm last">CSS3</div>
+                  <div></div>
+                  <div class="secondarypillsm first">Firebase</div>
+                  <div class="secondarypillsm">Maps API</div>
+                  <div class="secondarypillsm">Node.js</div>
+              </div>
+            <div class="col align-self-center farmily">
+              <img src="Projects/Farmily/largefarmilymobile.png" class="img-fluid mx-auto d-block notmobile"  alt="Farmily Image">
+              <img src="Projects/Farmily/largefarmilymobile.png" class="img-fluid mx-auto d-block mobile"  alt="Farmily Image">
+            </div>
+          </div>
+        </div>
+      </a>
     </div>
-</div>
+
+    <div class="col-sm-6 d-flex justify-content-end">
+      <a href="Projects/Website/website.html" style="text-decoration: none;">
+        <div class="card sm-3 bgclr marg" style="max-width: 530px; border: none;">
+          <div class="row no-gutters hovercard align-self-center">
+              <div class="card-body align-items-center smallcardmarg">
+                <p class="card-text psm">06 //</p>
+                <h1 class="card-title h1sm">Personal Website</h1>
+                <p class="card-text psm">A collection of my personal projects and the process behind their creation</p>
+                <div class="spacersm"></div>
+                  <div class="mainpillsm first">JavaScript</div>
+                  <div class="mainpillsm">HTML5</div>
+                  <div class="mainpillsm last">CSS3</div>
+                  <div></div>
+                  <div class="secondarypillsm first">Bootstrap</div>
+              </div>
+            <div class="col align-self-center website">
+              <img src="Projects/Website/largewebsitemobile.png" class="img-fluid mx-auto d-block notmobile" alt="website Image">
+              <img src="Projects/Website/largewebsitemobile.png" class="img-fluid mx-auto d-block mobile"  alt="website Image">
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
