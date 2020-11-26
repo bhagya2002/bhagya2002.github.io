@@ -18,7 +18,7 @@ h1 {
   
     color: #000000;
   }
-  
+
   li {
     font-family: Karla;
     font-style: normal;
@@ -242,7 +242,7 @@ h1 {
 }
 
 .spacer{
-  height: 15vh;
+  height: 12vh;
 }
 
 .nodec{
@@ -450,7 +450,7 @@ h1 {
 .mainpillsm{
   background-color: white;
   border: none;
-  color: #651FFF;
+  color: #FF373D;
   padding: 4px 10px;
   text-align: center;
   display: inline-block;
@@ -596,7 +596,7 @@ h1 {
  .mainpill{
    background-color: white;
    border: none;
-   color: #651FFF;
+   color: #FF373D;
    padding: 4px 10px;
    text-align: center;
    display: inline-block;
@@ -802,4 +802,171 @@ h1 {
    overflow:scroll;
  }
 
+}
+
+
+/* card css start */
+.my-col-trans{
+  border: 1px dotted transparent;
+}
+
+.mainpill{
+  background-color: white;
+  border: none;
+  color: #FF373D;
+  padding: 6px 12px;
+  text-align: center;
+  display: inline-block;
+  margin: 4px 3px;
+  border-radius: 8px;
+  font-family: Karla;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 21px;
+}
+
+.secondarypill{
+  background-color: white;
+  border: none;
+  color: black;
+  padding: 6px 12px;
+  text-align: center;
+  display: inline-block;
+  margin: 4px 3px;
+  border-radius: 8px;
+  font-family: Karla;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 21px;
+
+}
+
+.bgclr{
+  background: #F9F9F9;
+}
+
+.hovercard{
+  transition: 0.2s;
+}
+
+.hovercard:hover{
+  transition: 0.4s;
+  background:#def4ff;
+}
+/* .hovercard:hover .col-md-8 .card-body .card-title{
+  transition: 0.4s;
+  color: #651FFF;
+}
+
+.hovercard:hover .col-md-8 .card-body .card-text{
+  transition: 0.4s;
+  color: #651FFF;
+}
+
+.hovercard:hover .col-md-8 .card-body .secondarypill{
+  transition: 0.4s;
+  color: #651FFF;
+  background-color:  white;
+}
+
+.hovercard:hover .col-md-8 .card-body .mainpill{
+  transition: 0.4s;
+  color: #651FFF;
+  background-color: white;
+} */
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  outline: black;
+  background-size: 100%, 100%;
+  border-radius: 50%;
+  background-image: none;
+}
+
+.carousel-control-next-icon:after
+{
+  content: '>';
+  font-size: 38px;
+  color: black;
+}
+
+.carousel-control-prev-icon:after {
+  content: '<';
+  font-size: 38px;
+  color: black;
+}
+
+.mobile{
+   width:0px;
+   height:0px;
+}
+.mobilespacer{
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+.mobilespacertop{
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+.first{
+  margin-left: 0px;
+}
+
+.last{
+  margin-right: 0px;
+}
+
+.marg{
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+/* card css end */
+
+.spacer{
+  height: 15vh;
+}
+
+.nodec{
+  text-decoration: none;
+}
+
+.margins{
+  margin-bottom: 16px;
+}
+
+.farmily{
+   background-color: #2A363B;
+ }
+
+.planty{
+  background-color: #F6F5F3;
+}
+
+.vibecheck{
+  background-color: #FFFAF0;
+}
+
+.steghide{
+  background-color: #1C1C1C;
+}
+
+.website{
+  background-color: #E5E5E5;
+}
+
+.pillytop{
+  background-color:#FFFFFF;
+}
+
+.pilly{
+  background-color: #D6BDFF;
+}
+
+.ani:before{
+  content: '';
+  animation: animate5 infinite 12s;
 }
