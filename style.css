@@ -303,7 +303,10 @@ h1 {
 }
 
 .socialcolor{
-  color: #616161;
+  color:#87d9ff;
+}
+.socialcolor:hover{
+  color: #1fb8ff;
 }
 
 .timeline {
