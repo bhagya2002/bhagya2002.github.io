@@ -106,3 +106,18 @@
         </div>
       </a>
     </div>
+
+
+
+
+
+
+
+
+    <p>
+                  Raised in Edmonton and am currently a student at the<a href="https://www.ualberta.ca/index.html" target="_blank"><span class="bold link nodec">University of Alberta</span></a> in the <span class="bold">Faculty of Engineering</span> hoping to purse Software Engineering.<br><br>
+                  <!-- I do freelance work for <a href="https://farm.bot/" target="_blank"><span class="bold link nodec">FarmBot</span></a> and have started work on object recognition for automatic plant removal. I am also working on web design for MediPaint through <a href="https://ventureforcanada.ca/" target="_blank"><span class="bold link nodec">Venture For Canada</span></a><br><br> -->
+                  In the past I’ve been part of my highschool <span class="bold">Junior Varisty Volleyball team</span> alongside playing <span class="bold">Tier 1 club soccer</span>! Participating in various team sports enhances my teamwork abilities. Participating in various events in and around school, community, and social gatherings makes me easy to talk to and better at recieving advice.
+                  <br><br>
+                  In my free time I enjoy hanging out with friends, playing sports competively (mainly soccer), and going on adventuring unknown areas.<br><br>
+                </p>
