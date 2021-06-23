@@ -977,9 +977,32 @@ button[type="submit"] {
     column-gap: 2rem;
   }
 
-  .nav_item,
-  .nav_btns {
-    margin-left: 0.3rem;
+  /* Safari 11+ */
+  @media not all and (min-resolution: 0.001dpcm) {
+    @supports (-webkit-appearance: none) and (stroke-color: transparent) {
+      .nav_item,
+      .nav_btns {
+        margin-left: 1.3rem;
+      }
+    }
+  }
+
+  /* Safari 10.1 */
+  @media not all and (min-resolution: 0.001dpcm) {
+    @supports (-webkit-appearance: none) and (not (stroke-color: transparent)) {
+      .nav_item,
+      .nav_btns {
+        margin-left: 1.3rem;
+      }
+    }
+  }
+
+  /* Safari 6.1-10.0 (but not 10.1) */
+  @media screen and (min-color-index: 0) and(-webkit-min-device-pixel-ratio:0) {
+    .nav_item,
+    .nav_btns {
+      margin-left: 1.3rem;
+    }
   }
 
   .nav_menu {
