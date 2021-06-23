@@ -977,6 +977,11 @@ button[type="submit"] {
     column-gap: 2rem;
   }
 
+  .nav_item,
+  .nav_btns {
+    margin-left: 0.5rem;
+  }
+
   .nav_menu {
     margin-left: auto;
   }
