@@ -342,6 +342,36 @@ img {
   display: none;
 } */
 
+.home_scroll {
+  opacity: 1;
+  -webkit-animation: bounce 2s infinite 2s;
+  animation: bounce 2s infinite 1s;
+  -webkit-transition: all 0.2s ease-in;
+  transition: all 0.2s ease-in;
+}
+
+@keyframes bounce {
+  0%,
+  100%,
+  20%,
+  50%,
+  80% {
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+  }
+  40% {
+    -webkit-transform: translateY(-10px);
+    -ms-transform: translateY(-10px);
+    transform: translateY(-10px);
+  }
+  60% {
+    -webkit-transform: translateY(-5px);
+    -ms-transform: translateY(-5px);
+    transform: translateY(-5px);
+  }
+}
+
 .home_scroll-button {
   color: var(--first-color);
   transition: 0.3s;
