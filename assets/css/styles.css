@@ -982,7 +982,7 @@ button[type="submit"] {
     @supports (-webkit-appearance: none) and (stroke-color: transparent) {
       .nav_item,
       .nav_btns {
-        margin-left: 1.3rem;
+        margin-left: 1.12rem;
       }
     }
   }
@@ -992,7 +992,7 @@ button[type="submit"] {
     @supports (-webkit-appearance: none) and (not (stroke-color: transparent)) {
       .nav_item,
       .nav_btns {
-        margin-left: 1.3rem;
+        margin-left: 1.12rem;
       }
     }
   }
@@ -1001,7 +1001,7 @@ button[type="submit"] {
   @media screen and (min-color-index: 0) and(-webkit-min-device-pixel-ratio:0) {
     .nav_item,
     .nav_btns {
-      margin-left: 1.3rem;
+      margin-left: 1.12rem;
     }
   }
 

@@ -215,3 +215,47 @@ themeButton.addEventListener("click", () => {
   localStorage.setItem("selected-theme", getCurrentTheme());
   localStorage.setItem("selected-icon", getCurrentIcon());
 });
+
+function changeImage() {
+  // image by themes
+  darkImage = "assets/images/blob_picture_dark.png";
+  lightImage = "assets/images/blob_illustration.png";
+
+  // change image depending on theme of page
+  // light -> dark
+  if (
+    document
+      .getElementById("blob-imaged")
+      .getAttributeNS("http://www.w3.org/1999/xlink", "href") == lightImage
+  ) {
+    document
+      .getElementById("blob-imaged")
+      .setAttributeNS("http://www.w3.org/1999/xlink", "href", darkImage);
+    // dark -> light
+  } else if (
+    document
+      .getElementById("blob-imaged")
+      .getAttributeNS("http://www.w3.org/1999/xlink", "href") == darkImage
+  ) {
+    document
+      .getElementById("blob-imaged")
+      .setAttributeNS("http://www.w3.org/1999/xlink", "href", lightImage);
+    console.log(url);
+  }
+
+  // if (
+  //   document.getElementById("blob-imaged").href ==
+  //   "assets/images/blob_illustration.png"
+  // ) {
+  //   document.getElementById("blob-imaged").href =
+  //     "assets/images/blob_picture_dark.png";
+  //   console.log("dark");
+  // } else if (
+  //   document.getElementById("blob-imaged").href ==
+  //   "assets/images/blob_picture_dark.png"
+  // ) {
+  //   document.getElementById("blob-imaged").href =
+  //     "assets/images/blob_illustration.png";
+  //   console.log("light");
+  // }
+}
