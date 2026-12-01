@@ -14,6 +14,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/bhagyap/',
   github: 'https://github.com/bhagya2002',
   resume: '/Bhagya_Patel_Resume.pdf',
+  instagram: 'https://www.instagram.com/look_its_bhagya/',
   // Small caption above the nav dock on the home page.
   caption: ['Software Engineer', 'Amazon Devices'],
   // Under the footer name.
@@ -26,7 +27,7 @@ export const heroWord = [
   { char: 'h', label: 'Hack' },
   { char: 'a', label: 'Automate' },
   { char: 'g', label: 'Grow' },
-  { char: 'y', label: 'Yield' },
+  { char: 'y', label: 'Yearn' },
   { char: 'a', label: 'Adapt' },
 ];
 
@@ -117,28 +118,48 @@ export const experience = [
   },
 ];
 
+// Two dark cards on the home page ("Work I'm proud of").
+export const featured = [
+  {
+    name: 'Alexa+',
+    org: 'Amazon',
+    role: 'Software Development Engineer',
+    summary: 'Ambient, on-device AI that lets Alexa understand the room and act on it.',
+    timeline: 'Jun 2025 → now',
+  },
+  {
+    name: 'Enhanced Banking',
+    org: 'ATB Financial',
+    role: 'Software Engineer · Salesforce migration',
+    summary: 'A migration that brings everything a banker needs into one streamlined place, all within reach.',
+    timeline: '2022 → 2025',
+  },
+];
+
 // Rows on the Work page. Click a row to expand it.
 export const work = [
   {
-    name: 'AURA',
+    name: 'Alexa+',
+    variant: 'on Edge',
     org: 'Amazon',
-    summary: 'Ambient, on-device AI that lets Alexa understand the room and act on it.',
+    summary: 'Local inference that connects your whole home together, with Alexa and ambient AI running right on the device.',
     role: 'Software Development Engineer II',
     timeline: 'Sep 2026 → now',
     roles: ['aura'],
   },
   {
     name: 'Alexa+',
+    variant: 'on Cloud',
     org: 'Amazon',
-    summary: 'Serverless inference and Alexa’s first ambient-AI experimentation framework.',
+    summary: 'Ambient AI that lets Alexa understand the room and act on it.',
     role: 'Software Development Engineer I',
     timeline: 'Jun 2025 → Sep 2026',
     roles: ['ahsem'],
   },
   {
-    name: 'ATB Financial',
-    org: 'Four terms',
-    summary: 'Salesforce migrations, system integration and test automation for banking.',
+    name: 'Enhanced Banking',
+    org: 'ATB Financial',
+    summary: 'Salesforce migrations, system integration and test automation, bringing banking into one streamlined place.',
     role: 'Software Engineer · Co-op',
     timeline: '2022 → 2025',
     roles: ['atb-ft', 'atb-3', 'atb-2', 'atb-1'],

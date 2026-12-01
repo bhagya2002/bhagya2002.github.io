@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { profile } from '../data.js';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -16,12 +15,12 @@ const bounceOut = (t) => {
 
 // Phases of the scroll-driven animation (0 → 1 while the stage is pinned).
 const PHASE = {
-  ink: [0, 0.22], // grey name darkens as it arrives
-  fold: [0.22, 0.6], // "hagya " and "atel" fold away
-  swap: [0.42, 0.6], // B/P → b/p
-  zoom: [0.3, 0.7], // "bp" grows
-  drop: [0.6, 0.85], // "." drops in and bounces
-  accent: [0.8, 0.9], // dot takes the accent color
+  ink: [0, 0.25], // faded bottom of the name fills in
+  fold: [0.3, 0.62], // "hagya " and "atel" fold away
+  swap: [0.46, 0.62], // B/P → b/p
+  zoom: [0.36, 0.72], // "bp" grows
+  drop: [0.66, 0.88], // "." drops in and bounces
+  accent: [0.84, 0.94], // dot takes the accent color
 };
 
 /*
@@ -114,7 +113,7 @@ export function Wordmark() {
             <span data-upper>B</span>
             <span data-lower className="wm-lower">b</span>
           </span>
-          <span data-fold className="wm-fold">hagya&ensp;</span>
+          <span data-fold className="wm-fold">hagya&nbsp;&#8201;</span>
           <span className="wm-cap">
             <span data-upper>P</span>
             <span data-lower className="wm-lower">p</span>
@@ -133,8 +132,8 @@ const LinkedInIcon = () => (
 const GitHubIcon = () => (
   <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z" /></svg>
 );
-const DocIcon = () => (
-  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></svg>
+const InstagramIcon = () => (
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></svg>
 );
 
 export default function Footer({ withMark = true }) {
@@ -158,7 +157,7 @@ export default function Footer({ withMark = true }) {
             <div className="footer-links">
               <a href={profile.linkedin} target="_blank" rel="noreferrer"><LinkedInIcon /> LinkedIn</a>
               <a href={profile.github} target="_blank" rel="noreferrer"><GitHubIcon /> GitHub</a>
-              <Link to="/resume"><DocIcon /> Resume</Link>
+              <a href={profile.instagram} target="_blank" rel="noreferrer"><InstagramIcon /> Instagram</a>
             </div>
           </div>
           <div className="footer-bottom">

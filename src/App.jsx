@@ -29,7 +29,7 @@ export default function App() {
 
   return (
     <>
-      <main key={pathname} className="page">
+      <main key={`main:${pathname}`} className="page">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />
@@ -40,7 +40,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      {!isContact && <Footer key={pathname} withMark={pathname === '/'} />}
+      {!isContact && <Footer key={`footer:${pathname}`} withMark={pathname === '/'} />}
       <Header />
     </>
   );

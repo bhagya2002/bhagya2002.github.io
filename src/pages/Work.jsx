@@ -4,14 +4,17 @@ import { Eyebrow, Rich, Tags, Arrow } from '../components/Bits.jsx';
 
 const byId = Object.fromEntries(experience.map((e) => [e.id, e]));
 
-function Row({ index, name, summary, meta, children, faded }) {
+function Row({ index, name, variant, summary, meta, children, faded }) {
   const [open, setOpen] = useState(false);
   return (
     <li className={`work-row ${open ? 'is-open' : ''}`}>
       <button className="work-head" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <span className="work-index mono">{index}</span>
         <span className="work-main">
-          <span className={`work-name ${faded ? 'is-faded' : ''}`}>{name}</span>
+          <span className={`work-name ${faded ? 'is-faded' : ''}`}>
+            {name}
+            {variant && <span className="work-variant"> {variant}</span>}
+          </span>
           <span className="work-summary">{summary}</span>
         </span>
         <span className="work-meta">
@@ -57,7 +60,8 @@ export default function Work() {
         <ol className="work-list">
           {work.map((w, i) => (
             <Row
-              key={w.name}
+              key={w.name + (w.variant || '')}
+              variant={w.variant}
               index={String(i + 1).padStart(2, '0')}
               name={w.name}
               summary={w.summary}

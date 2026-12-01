@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { profile, heroWord, motto, work } from '../data.js';
+import { profile, heroWord, motto, featured } from '../data.js';
 import { DotField, Eyebrow, Arrow, CopyButton } from '../components/Bits.jsx';
 
 function Hero() {
@@ -48,7 +48,7 @@ export default function Home() {
         </div>
 
         <div className="feature-grid">
-          {work.slice(0, 2).map((w, i) => (
+          {featured.map((w, i) => (
             <Link to="/work" className="feature" key={w.name}>
               <div className="feature-top">
                 <span className="mono">{String(i + 1).padStart(2, '0')}</span>
@@ -63,7 +63,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container section">
+      <section className="container section talk-section">
         <div className="talk-box">
           <div>
             <Eyebrow>Let’s talk</Eyebrow>
