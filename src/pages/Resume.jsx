@@ -1,84 +1,158 @@
-import { profile, experience, education, skills, projects } from '../data.js';
-import { PageIntro } from '../components/Bits.jsx';
+import { useEffect, useState } from 'react';
+import { profile, experience, education, skills, projects, resumeSummary } from '../data.js';
+import { Eyebrow, Rich, DownloadIcon } from '../components/Bits.jsx';
 
-// Roles shown on the résumé (skips the short sustainment term and first co-op).
-const roles = experience.filter((j) => j.role.includes('Development') || j.role.includes('Intern')).slice(0, 4);
+const sections = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
+];
+
+const DocIcon = () => (
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></svg>
+);
+
+function useActiveSection() {
+  const [active, setActive] = useState(sections[0].id);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-30% 0px -60% 0px' }
+    );
+    sections.forEach((s) => {
+      const el = document.getElementById(s.id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+  return active;
+}
+
+function Block({ id, label, children }) {
+  return (
+    <section id={id} className="cv-block">
+      <div className="cv-rule">
+        <Eyebrow accent>{label}</Eyebrow>
+      </div>
+      {children}
+    </section>
+  );
+}
 
 export default function Resume() {
+  const active = useActiveSection();
+
   return (
     <>
-      <PageIntro label="Résumé" title="The one-page version">
-        <div className="actions">
-          <a className="btn btn-primary" href={profile.resume} download>Download PDF</a>
-          <a className="btn" href={profile.resume} target="_blank" rel="noreferrer">Open in new tab ↗</a>
-        </div>
-      </PageIntro>
-
-      <section className="container section">
-        <article className="resume">
-          <header className="resume-head">
-            <h2>{profile.name}</h2>
-            <p className="muted">
-              {profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a> ·{' '}
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/bhagyap</a> ·{' '}
-              <a href={profile.github} target="_blank" rel="noreferrer">github.com/bhagya2002</a>
-            </p>
-          </header>
-
-          <h4 className="resume-h">Experience</h4>
-          {roles.map((j) => (
-            <div className="resume-item" key={j.role + j.period}>
-              <div className="line-head">
-                <strong>{j.role}</strong>
-                <span className="mono muted">{j.period}</span>
-              </div>
-              <div className="line-head muted">
-                <em>{j.company}</em>
-                <em>{j.location}</em>
-              </div>
-              <ul className="bullets">
-                {j.points.filter((p) => !p.startsWith('Contributed')).map((p) => (
-                  <li key={p.slice(0, 24)}>{p}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          <h4 className="resume-h">Projects</h4>
-          {projects.filter((p) => p.kind === 'Hackathon').map((p) => (
-            <div className="resume-item" key={p.name}>
-              <div className="line-head">
-                <strong>
-                  {p.name} <span className="muted">· {p.stack.join(', ')}</span>
-                </strong>
-                <span className="mono muted">{p.year}</span>
-              </div>
-              <ul className="bullets">
-                <li>{p.description}</li>
-              </ul>
-            </div>
-          ))}
-
-          <h4 className="resume-h">Education</h4>
-          <div className="resume-item">
-            <div className="line-head">
-              <strong>{education.school}</strong>
-              <span className="mono muted">{education.period}</span>
-            </div>
-            <div className="line-head muted">
-              <em>{education.degree} · GPA 3.5/4.0</em>
-              <em>{education.location}</em>
-            </div>
+      <section className="container page-head cv-head">
+        <div>
+          <Eyebrow accent>Resume</Eyebrow>
+          <h1 className="display-xl reveal">{profile.name}</h1>
+          <p className="cv-role reveal" style={{ '--i': 1 }}>
+            {profile.title}
+            <span className="muted"> · {profile.company} · {profile.location}</span>
+          </p>
+          <p className="lede reveal" style={{ '--i': 2 }}>{resumeSummary}</p>
+          <div className="actions reveal" style={{ '--i': 3 }}>
+            <a className="btn btn-primary" href={profile.resume} download>
+              <DownloadIcon /> Download PDF
+            </a>
+            <a className="btn" href={profile.resume} target="_blank" rel="noreferrer">
+              <DocIcon /> View the printed page
+            </a>
           </div>
-
-          <h4 className="resume-h">Skills</h4>
-          {Object.entries(skills).map(([g, items]) => (
-            <p key={g} className="resume-skill">
-              <strong>{g}:</strong> <span className="muted">{items.join(', ')}</span>
-            </p>
-          ))}
-        </article>
+        </div>
+        <div className="cv-contact">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/bhagyap</a>
+          <a href={profile.github} target="_blank" rel="noreferrer">github.com/bhagya2002</a>
+        </div>
       </section>
+
+      <div className="container cv">
+        <aside className="cv-nav">
+          <nav aria-label="Resume sections">
+            {sections.map((s) => (
+              <a key={s.id} href={`#${s.id}`} className={active === s.id ? 'is-active' : ''}>
+                <span className="cv-nav-line" />
+                {s.label}
+              </a>
+            ))}
+          </nav>
+          <a className="btn btn-sm" href={profile.resume} download>
+            <DownloadIcon /> Download PDF
+          </a>
+        </aside>
+
+        <div className="cv-main">
+          <Block id="experience" label="Experience">
+            {experience.map((r) => (
+              <article className="cv-item" key={r.id}>
+                <div className="cv-when mono">
+                  {r.period}
+                  {r.current && (
+                    <span className="now">
+                      <span className="live-dot" aria-hidden="true" /> Now
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <h3 className="cv-title">
+                    {r.role} <span className="muted">· {r.company}</span>
+                  </h3>
+                  <p className="muted">{r.team} · {r.location}</p>
+                  <ul className="bullets">
+                    {r.points.map((p) => (
+                      <li key={p.slice(0, 24)}><Rich text={p} /></li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </Block>
+
+          <Block id="projects" label="Projects">
+            {projects.map((p) => (
+              <article className="cv-item" key={p.name}>
+                <div className="cv-when mono">{p.kind.split(' · ')[1]}</div>
+                <div>
+                  <h3 className="cv-title">
+                    {p.name} <span className="muted">· {p.kind.split(' · ')[0]}</span>
+                  </h3>
+                  <p className="muted">{p.stack.join(', ')}</p>
+                  <ul className="bullets">
+                    <li>{p.description}</li>
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </Block>
+
+          <Block id="skills" label="Skills">
+            <dl className="cv-skills">
+              {Object.entries(skills).map(([g, items]) => (
+                <div key={g}>
+                  <dt className="mono">{g}</dt>
+                  <dd>{items.join(', ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </Block>
+
+          <Block id="education" label="Education">
+            <article className="cv-item">
+              <div className="cv-when mono">{education.period}</div>
+              <div>
+                <h3 className="cv-title">{education.school}</h3>
+                <p className="muted">
+                  {education.degree} · GPA {education.gpa} · {education.location}
+                </p>
+              </div>
+            </article>
+          </Block>
+        </div>
+      </div>
     </>
   );
 }

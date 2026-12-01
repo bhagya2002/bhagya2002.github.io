@@ -1,22 +1,20 @@
 import { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Work from './pages/Work.jsx';
-import Projects from './pages/Projects.jsx';
 import Contact from './pages/Contact.jsx';
 import Resume from './pages/Resume.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 const titles = {
   '/': 'Bhagya Patel — Software Engineer',
-  '/about': 'About — Bhagya Patel',
   '/work': 'Work — Bhagya Patel',
-  '/projects': 'Projects — Bhagya Patel',
-  '/resume': 'Résumé — Bhagya Patel',
+  '/about': 'About — Bhagya Patel',
   '/contact': 'Contact — Bhagya Patel',
+  '/resume': 'Resume — Bhagya Patel',
 };
 
 export default function App() {
@@ -27,21 +25,23 @@ export default function App() {
     document.title = titles[pathname] ?? 'Not found — Bhagya Patel';
   }, [pathname]);
 
+  const isContact = pathname === '/contact';
+
   return (
     <>
-      <Header />
       <main key={pathname} className="page">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
           <Route path="/work" element={<Work />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/resume" element={<Resume />} />
+          <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/resume" element={<Resume />} />
+          <Route path="/projects" element={<Navigate to="/work" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
+      {!isContact && <Footer key={pathname} withMark={pathname === '/'} />}
+      <Header />
     </>
   );
 }
